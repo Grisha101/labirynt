@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> terarria-type sandbox </title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./index.js"></script> 
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.24/dist/sweetalert2.all.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.24/dist/sweetalert2.min.css" rel="stylesheet"> -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=settings" />
+</head>
+
+<body>
+
+<div id="mainMenuArea">
+        <div id="mainMenu">
+
+         <button id="startBtn" class="slide-in-elliptic-top-fwd"> press to start</button>
+             <button id="playFriendBtn" class="slide-in-elliptic-top-fwd">play with a friend</button>
+             <div id="signupArea">
+                 <button id="signup" class="slide-in-elliptic-top-fwd" type="button">sign up</button>
+                 <p id="signupStatus" role="status" aria-live="polite"></p>
+         </div>
+        </div>
+    </div id="mainMenuArea">
+
+    <labirynth id="labyrinth"> 
+
+    </labirynth>
+    
+
+
+
+            <!-- The hidden audio element (no 'controls' attribute makes it invisible) -->
+<audio id="bg-music" loop>
+    <source src="Pufino - Enlivening (freetouse.com).mp3" type="audio/mpeg">
+</audio>
+
+
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    const firebaseApp = initializeApp({
+        apiKey: "AIzaSyC5jXmU8mgc_zDoy64mgYzu8RKtLRSftUw",
+        authDomain: "yozhikvtumanexgreg.firebaseapp.com",
+        projectId: "yozhikvtumanexgreg",
+        appId: "1:954876414078:web:1a37b1c5337c865d95b02f"
+    });
+    const auth = getAuth(firebaseApp);
+    const provider = new GoogleAuthProvider();
+    const signupButton = document.getElementById("signup");
+    const signupStatus = document.getElementById("signupStatus");
+
+    signupButton.addEventListener("click", async () => {
+        signupButton.disabled = true;
+        signupButton.textContent = "CONNECTING...";
+        signupStatus.textContent = "Opening Google sign-up...";
+
+        try {
+            const result = await signInWithPopup(auth, provider);
+            const name = result.user.displayName || result.user.email?.split("@")[0] || "Player";
+            signupButton.textContent = "SIGNED UP";
+            signupStatus.textContent = "";
+            window.dispatchEvent(new CustomEvent("playernicknamechange", {
+                detail: name
+            }));
+        } catch (error) {
+            console.error("Google sign-up failed:", error);
+            signupButton.disabled = false;
+            signupButton.textContent = "SIGN UP";
+            signupStatus.textContent = error.code === "auth/popup-closed-by-user"
+                ? "Google sign-up was cancelled."
+                : `Sign-up failed: ${error.message}`;
+        }
+    });
+
+
+
+</script>
+<script>
+    // Modern browsers block autoplay until a user interacts with the page
+    window.addEventListener('click', () => {
+        const audio = document.getElementById('bg-music');
+        
+        // Only trigger play if it isn't already playing
+        if (audio.paused) {
+            audio.play().catch(error => {
+                console.log("Audio playback failed:", error);
+            });
+        }
+    }, { once: true }); // { once: true } ensures this event listener only runs on the first click
+</script>
+        <!-- <h1>Welcome to My Webpage</h1> -->
+            <!-- <img src="./pixil-gif-drawing (9).gif" alt="Image" class="my-image"> -->
+
+
+    <style>
+    .material-symbols-outlined {
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24
+    }
+    </style>
+            <!-- start of settings -->
+
+            <button id="settingsButton" class="material-symbols-outlined">
+              settings
+            </button>
+
+            <div id="settings"> 
+
+            <button id="switchModeButton">Switch mode</button>
+            <button id="lightSwitch">Toggle Light</button>
+        
+            <div id="wallSettings">
+            <input type="text" id="wallTop" class="ronaldoPushka" placeholder="Enter wall top position">
+            <input type="text" id="wallLeft" class="ronaldoPushka" placeholder="Enter wall left position">
+            <input type="text" id="wallHeight" class="ronaldoPushka" placeholder="Enter wall height">
+            <input type="text" id="wallWidth" class="ronaldoPushka" placeholder="Enter wall width">
+            <button id="wallbutton" > Create a cool wall</button>
+            </div>
+
+            <button id="deleteButton">delete the wall</button>
+
+            <!-- <div class="container"></div> -->
+            <!-- <div class="container"> -->
+            <div class="container"> </div>    
+
+
+            </div> 
+            <!-- end of settings -->
+
+
+            
+            <img id="start_background" src="./Gemini_Generated_Image_ab2fxfab2fxfab2f.jpg" alt="Object">
+            <!-- <img id="cobblestone_bricks" src="./Screenshot 2026-07-01 193945.png" alt="Object"> -->
+            
+            
+           <!-- <img id="object" src="./pixil-gif-drawing (9).gif" alt="Object"> -->
+    </div>
+        
+</body>
+
+
+</html>
